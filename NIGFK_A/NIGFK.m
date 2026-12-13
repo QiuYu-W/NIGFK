@@ -103,7 +103,11 @@ function [feature_slc, running_time, savedState] = NIGFK(K_X, K_XY, K_Y, param)
             Term_H_Den = W{v}' * Kx * W{v} * H{v};
             
             % 乘法更新 H (加eps防止除0)
-            H{v} = H{v} .* (Term_H_Num ./ (Term_H_Den + 1e-9));
+            % H{v} = H{v} .* (Term_H_Num ./ (Term_H_Den + 1e-9));
+            H_num = max(Term_H_Num, 0) + max(-Term_H_Den, 0);
+            H_den = max(Term_H_Den, 0) + max(-Term_H_Num, 0);
+
+            H{v} = H{v} .* (H_num ./ (H_den + 1e-9));
             
             % --- 第四步: 更新 W^v (Multiplicative Update with L2,1 norm) ---
             % 计算 L2,1 范数的导数矩阵 D (对角阵)
@@ -128,7 +132,11 @@ function [feature_slc, running_time, savedState] = NIGFK(K_X, K_XY, K_Y, param)
             Term_W_Den = Kx * W{v} + Kxy * Av_neg + lambda1 * Kx * W{v} * H{v} * H{v}' + 2*gamma * DW;
             
             % 乘法更新 W，严格保证非负性
-            W{v} = W{v} .* (Term_W_Num ./ (Term_W_Den + 1e-9));
+            % W{v} = W{v} .* (Term_W_Num ./ (Term_W_Den + 1e-9));
+            W_num = max(Term_W_Num, 0) + max(-Term_W_Den, 0);
+            W_den = max(Term_W_Den, 0) + max(-Term_W_Num, 0);
+
+            W{v} = W{v} .* (W_num ./ (W_den + 1e-9));
             
         end
         
