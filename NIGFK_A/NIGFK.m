@@ -125,7 +125,7 @@ function [feature_slc, running_time, savedState] = NIGFK(K_X, K_XY, K_Y, param)
             Term_W_Num = Kxy * Av_pos + lambda1 * Kx * H{v}';
             
             % 梯度正项(去分母): Kx*W + Kxy*(Av_neg) + lambda1*Kx*W*H*H' + gamma*D*W
-            Term_W_Den = Kx * W{v} + Kxy * Av_neg + lambda1 * Kx * W{v} * H{v} * H{v}' + gamma * DW;
+            Term_W_Den = Kx * W{v} + Kxy * Av_neg + lambda1 * Kx * W{v} * H{v} * H{v}' + 2*gamma * DW;
             
             % 乘法更新 W，严格保证非负性
             W{v} = W{v} .* (Term_W_Num ./ (Term_W_Den + 1e-9));
