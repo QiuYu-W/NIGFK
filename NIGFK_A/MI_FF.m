@@ -12,7 +12,6 @@ Anchors = anc;
 % 获取标签 (仅用于确定 std 计算的样本范围)
 Y_raw = double(dat.label);
 
-% 2. 严格切分前 80% (用于计算带宽 Sigma)
 n_total = size(Y_raw, 1);
 n_train = floor(0.8 * n_total);
 
