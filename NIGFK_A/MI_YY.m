@@ -10,8 +10,6 @@ function [LL_SU] = MI_YY(dat,anc)
 Anchors = anc;
 Y_raw = double(dat.label);
 
-
-% 2. 截取前 80% (仅用于计算 std，确定高斯核宽度)
 n_total = size(Y_raw, 1);
 n_train = floor(0.8 * n_total);
 
