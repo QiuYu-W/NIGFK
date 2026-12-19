@@ -10,7 +10,6 @@ X_raw = dat.X_view;
 Anchors = anc;
 Y_raw = double(dat.label);
 
-% 2. 严格切分前 80% (仅用于计算 std)
 n_total = size(Y_raw, 1);
 n_train = floor(0.8 * n_total);
 
